@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tiktok-ads-creative-center-api"
+version = "0.1.0"
+description = "Python client for the TikTok Ads & Creative Center API on RapidAPI"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+dependencies = []
+keywords = ["tiktok", "tiktok-api", "creative-center", "trending-hashtags", "top-ads", "rapidapi"]
+
+[project.urls]
+Homepage = "https://www.d-store.org/"
+
+[tool.setuptools]
+packages = ["tiktok_ads_creative_center_api"]

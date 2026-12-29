@@ -1,0 +1,32 @@
+{
+  "name": "tiktok-ads-creative-center-api",
+  "version": "0.1.0",
+  "description": "JavaScript client for the TikTok Ads & Creative Center API on RapidAPI",
+  "type": "module",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "homepage": "https://www.d-store.org/",
+  "keywords": [
+    "tiktok",
+    "tiktok-api",
+    "creative-center",
+    "trending-hashtags",
+    "top-ads",
+    "rapidapi"
+  ]
+}
