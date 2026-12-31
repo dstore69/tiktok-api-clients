@@ -162,7 +162,7 @@ export class TikTokApi {
     return this.request('/music/info', params);
   }
 
-  /** Video detail. `GET /video/detail` */
+  /** Video detail & no-watermark download. `GET /video/detail` */
   videoDetail(params) {
     return this.request('/video/detail', params);
   }
@@ -190,5 +190,20 @@ export class TikTokApi {
   /** User following. `GET /user/following` */
   userFollowing(params) {
     return this.request('/user/following', params);
+  }
+
+  /** Search videos. `GET /search/videos` */
+  searchVideos(params) {
+    return this.request('/search/videos', params);
+  }
+
+  /** Search users. `GET /search/users` */
+  searchUsers(params) {
+    return this.request('/search/users', params);
+  }
+
+  /** Search hashtags. `GET /search/hashtags` */
+  searchHashtags(params) {
+    return this.request('/search/hashtags', params);
   }
 }

@@ -44,12 +44,15 @@ Every method returns the whole envelope (`success`, `data`, `pagination`, `meta`
 | `userReposts(params)` | `GET /user/reposts` — User reposts |
 | `hashtagInfo(params)` | `GET /hashtag/info` — Hashtag info |
 | `musicInfo(params)` | `GET /music/info` — Sound info |
-| `videoDetail(params)` | `GET /video/detail` — Video detail |
+| `videoDetail(params)` | `GET /video/detail` — Video detail & no-watermark download |
 | `musicPosts(params)` | `GET /music/posts` — Videos using a sound |
 | `hashtagPosts(params)` | `GET /hashtag/posts` — Hashtag videos |
 | `userProfile(params)` | `GET /user/profile` — Full user profile |
 | `userFollowers(params)` | `GET /user/followers` — User followers |
 | `userFollowing(params)` | `GET /user/following` — User following |
+| `searchVideos(params)` | `GET /search/videos` — Search videos |
+| `searchUsers(params)` | `GET /search/users` — Search users |
+| `searchHashtags(params)` | `GET /search/hashtags` — Search hashtags |
 
 ## Get an API key
 

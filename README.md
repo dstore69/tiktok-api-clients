@@ -1,7 +1,7 @@
 # TikTok API clients — JavaScript and Python
 
 Thin, dependency-free clients for a TikTok data API: Creative Center trending hashtags, top ads and
-top-performing videos by country, plus user, video, comment, hashtag and sound data. 28 endpoints, JSON in a single envelope.
+top-performing videos by country, plus user, video, comment, hashtag and sound data. 31 endpoints, JSON in a single envelope.
 
 - [JavaScript client](js/README.md): Node 18+ or a browser, TypeScript types included
 - [Python client](python/README.md): standard library only, Python 3.8+
@@ -43,12 +43,15 @@ Guides and examples: [d-store.org](https://www.d-store.org/)
 | `GET /user/reposts` | User reposts |
 | `GET /hashtag/info` | Hashtag info |
 | `GET /music/info` | Sound info |
-| `GET /video/detail` | Video detail |
+| `GET /video/detail` | Video detail & no-watermark download |
 | `GET /music/posts` | Videos using a sound |
 | `GET /hashtag/posts` | Hashtag videos |
 | `GET /user/profile` | Full user profile |
 | `GET /user/followers` | User followers |
 | `GET /user/following` | User following |
+| `GET /search/videos` | Search videos |
+| `GET /search/users` | Search users |
+| `GET /search/hashtags` | Search hashtags |
 
 ## License
 
