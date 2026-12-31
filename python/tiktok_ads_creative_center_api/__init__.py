@@ -255,7 +255,7 @@ class TikTokApi:
         return self.request("/music/info", {"musicId": musicId}, raw=raw)
 
     def video_detail(self, *, aweme_id: Optional[Param] = None, url: Optional[Param] = None, raw: bool = False) -> Dict[str, Any]:
-        """Video detail. `GET /video/detail`
+        """Video detail & no-watermark download. `GET /video/detail`
 
         aweme_id: Video ID: the number at the end of a video URL (`tiktok.com/@user/video/<id>`). Pass either `aweme_id` or `url`.
         url: Full video URL (`https://www.tiktok.com/@user/video/<id>`). Used when `aweme_id` is not given. Short links (`vm.tiktok.com`, `vt.tiktok.com`) are not supported.
@@ -309,3 +309,33 @@ class TikTokApi:
         cursor: Pagination cursor. Omit it for the first page, then pass `pagination.cursor` from the previous response.
         """
         return self.request("/user/following", {"secUid": secUid, "username": username, "count": count, "cursor": cursor}, raw=raw)
+
+    def search_videos(self, *, keyword: Param, count: Optional[Param] = None, region: Optional[Param] = None, cursor: Optional[Param] = None, raw: bool = False) -> Dict[str, Any]:
+        """Search videos. `GET /search/videos`
+
+        keyword: Search text, up to 100 characters.
+        count: Number of results to return, 1 to 20 (default 10). Also capped by the page-size limit of your plan.
+        region: Two-letter country code the results should lean towards (default `US`). This is a preference, not a filter: results from other countries are still returned. One of: `US`, `GB`, `CA`, `AU`, `DE`, `FR`, `ES`, `IT`, `NL`, `PL`, `SE`, `TR`, `BR`, `MX`, `AR`, `JP`, `KR`, `ID`, `TH`, `PH`, `MY`, `SG`, `SA`, `AE`, `EG`, `ZA`.
+        cursor: Pagination cursor. Omit it for the first page, then pass `pagination.cursor` from the previous response.
+        """
+        return self.request("/search/videos", {"keyword": keyword, "count": count, "region": region, "cursor": cursor}, raw=raw)
+
+    def search_users(self, *, keyword: Param, count: Optional[Param] = None, region: Optional[Param] = None, cursor: Optional[Param] = None, raw: bool = False) -> Dict[str, Any]:
+        """Search users. `GET /search/users`
+
+        keyword: Search text, up to 100 characters.
+        count: Number of results to return, 1 to 20 (default 10). Also capped by the page-size limit of your plan.
+        region: Two-letter country code the results should lean towards (default `US`). This is a preference, not a filter: results from other countries are still returned. One of: `US`, `GB`, `CA`, `AU`, `DE`, `FR`, `ES`, `IT`, `NL`, `PL`, `SE`, `TR`, `BR`, `MX`, `AR`, `JP`, `KR`, `ID`, `TH`, `PH`, `MY`, `SG`, `SA`, `AE`, `EG`, `ZA`.
+        cursor: Pagination cursor. Omit it for the first page, then pass `pagination.cursor` from the previous response.
+        """
+        return self.request("/search/users", {"keyword": keyword, "count": count, "region": region, "cursor": cursor}, raw=raw)
+
+    def search_hashtags(self, *, keyword: Param, count: Optional[Param] = None, region: Optional[Param] = None, cursor: Optional[Param] = None, raw: bool = False) -> Dict[str, Any]:
+        """Search hashtags. `GET /search/hashtags`
+
+        keyword: Search text, up to 100 characters.
+        count: Number of results to return, 1 to 20 (default 10). Also capped by the page-size limit of your plan.
+        region: Two-letter country code the results should lean towards (default `US`). This is a preference, not a filter: results from other countries are still returned. One of: `US`, `GB`, `CA`, `AU`, `DE`, `FR`, `ES`, `IT`, `NL`, `PL`, `SE`, `TR`, `BR`, `MX`, `AR`, `JP`, `KR`, `ID`, `TH`, `PH`, `MY`, `SG`, `SA`, `AE`, `EG`, `ZA`.
+        cursor: Pagination cursor. Omit it for the first page, then pass `pagination.cursor` from the previous response.
+        """
+        return self.request("/search/hashtags", {"keyword": keyword, "count": count, "region": region, "cursor": cursor}, raw=raw)

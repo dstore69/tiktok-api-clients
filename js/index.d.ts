@@ -344,6 +344,45 @@ export interface UserFollowingParams {
   raw?: boolean;
 }
 
+export interface SearchVideosParams {
+  /** Search text, up to 100 characters. */
+  keyword: string | number;
+  /** Number of results to return, 1 to 20 (default 10). Also capped by the page-size limit of your plan. */
+  count?: string | number;
+  /** Two-letter country code the results should lean towards (default `US`). This is a preference, not a filter: results from other countries are still returned. One of: `US`, `GB`, `CA`, `AU`, `DE`, `FR`, `ES`, `IT`, `NL`, `PL`, `SE`, `TR`, `BR`, `MX`, `AR`, `JP`, `KR`, `ID`, `TH`, `PH`, `MY`, `SG`, `SA`, `AE`, `EG`, `ZA`. */
+  region?: string | number;
+  /** Pagination cursor. Omit it for the first page, then pass `pagination.cursor` from the previous response. */
+  cursor?: string | number;
+  /** Set to `true` to get the untouched TikTok response in `data`. */
+  raw?: boolean;
+}
+
+export interface SearchUsersParams {
+  /** Search text, up to 100 characters. */
+  keyword: string | number;
+  /** Number of results to return, 1 to 20 (default 10). Also capped by the page-size limit of your plan. */
+  count?: string | number;
+  /** Two-letter country code the results should lean towards (default `US`). This is a preference, not a filter: results from other countries are still returned. One of: `US`, `GB`, `CA`, `AU`, `DE`, `FR`, `ES`, `IT`, `NL`, `PL`, `SE`, `TR`, `BR`, `MX`, `AR`, `JP`, `KR`, `ID`, `TH`, `PH`, `MY`, `SG`, `SA`, `AE`, `EG`, `ZA`. */
+  region?: string | number;
+  /** Pagination cursor. Omit it for the first page, then pass `pagination.cursor` from the previous response. */
+  cursor?: string | number;
+  /** Set to `true` to get the untouched TikTok response in `data`. */
+  raw?: boolean;
+}
+
+export interface SearchHashtagsParams {
+  /** Search text, up to 100 characters. */
+  keyword: string | number;
+  /** Number of results to return, 1 to 20 (default 10). Also capped by the page-size limit of your plan. */
+  count?: string | number;
+  /** Two-letter country code the results should lean towards (default `US`). This is a preference, not a filter: results from other countries are still returned. One of: `US`, `GB`, `CA`, `AU`, `DE`, `FR`, `ES`, `IT`, `NL`, `PL`, `SE`, `TR`, `BR`, `MX`, `AR`, `JP`, `KR`, `ID`, `TH`, `PH`, `MY`, `SG`, `SA`, `AE`, `EG`, `ZA`. */
+  region?: string | number;
+  /** Pagination cursor. Omit it for the first page, then pass `pagination.cursor` from the previous response. */
+  cursor?: string | number;
+  /** Set to `true` to get the untouched TikTok response in `data`. */
+  raw?: boolean;
+}
+
 export class TikTokApi {
   constructor(options: TikTokApiOptions);
   /** Calls any route and returns the whole envelope. */
@@ -392,7 +431,7 @@ export class TikTokApi {
   hashtagInfo(params: HashtagInfoParams): Promise<Envelope>;
   /** Sound info. `GET /music/info` */
   musicInfo(params: MusicInfoParams): Promise<Envelope>;
-  /** Video detail. `GET /video/detail` */
+  /** Video detail & no-watermark download. `GET /video/detail` */
   videoDetail(params?: VideoDetailParams): Promise<Envelope>;
   /** Videos using a sound. `GET /music/posts` */
   musicPosts(params: MusicPostsParams): Promise<Envelope>;
@@ -404,4 +443,10 @@ export class TikTokApi {
   userFollowers(params?: UserFollowersParams): Promise<Envelope>;
   /** User following. `GET /user/following` */
   userFollowing(params?: UserFollowingParams): Promise<Envelope>;
+  /** Search videos. `GET /search/videos` */
+  searchVideos(params: SearchVideosParams): Promise<Envelope>;
+  /** Search users. `GET /search/users` */
+  searchUsers(params: SearchUsersParams): Promise<Envelope>;
+  /** Search hashtags. `GET /search/hashtags` */
+  searchHashtags(params: SearchHashtagsParams): Promise<Envelope>;
 }
